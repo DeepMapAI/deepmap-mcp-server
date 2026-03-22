@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.deepmapai/geophysical-intelligence",
+  "title": "DeepMap AI",
+  "description": "Multi-hazard geophysical risk scoring, prediction, weather, insurance, and climate tools. 25 tools: GeoRisk scoring, earthquake/volcano/tsunami prediction, weather intelligence, insurance underwriting, parametric triggers, sinkhole risk, and climate disclosure.",
+  "version": "2.1.0",
+  "repository": {
+    "url": "https://github.com/MichaelLJessop/deepmap-mcp-server",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.deepmapai.com/developer",
+  "remotes": [
+    {
+      "transportType": "streamable-http",
+      "url": "https://www.deepmapai.com/mcp/",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "DeepMap AI API key. Get a free key at https://www.deepmapai.com/api/v1/auth/register",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "deepmap-mcp",
+      "version": "2.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DEEPMAP_API_KEY",
+          "description": "DeepMap AI API key. Get a free key at https://www.deepmapai.com/api/v1/auth/register",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "DEEPMAP_API_URL",
+          "description": "API base URL (default: https://www.deepmapai.com)",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

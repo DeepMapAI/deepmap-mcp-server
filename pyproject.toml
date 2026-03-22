@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deepmap-mcp"
+version = "2.1.0"
+description = "DeepMap AI MCP Server - 25 geophysical intelligence tools for Claude Desktop and MCP-compatible AI agents. Multi-hazard risk scoring, earthquake/volcano/tsunami/sinkhole prediction, weather, insurance, climate migration, parametric triggers."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "DeepMap AI", email = "info@deepmapai.com"},
+]
+keywords = [
+    "mcp", "claude", "ai-agent", "geophysics", "earthquake", "volcano",
+    "tsunami", "sinkhole", "risk", "insurance", "weather", "flood",
+    "climate", "deepmap", "georisk", "parametric", "langchain", "crewai",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "mcp>=1.0",
+    "httpx>=0.25",
+]
+
+[project.urls]
+Homepage = "https://www.deepmapai.com"
+Documentation = "https://www.deepmapai.com/docs"
+Repository = "https://github.com/MichaelLJessop/deepmap-mcp-server"
+"API Registration" = "https://www.deepmapai.com/api/v1/auth/register"
+
+[tool.hatch.build.targets.wheel]
+packages = ["volcanosafe"]
+
+[project.scripts]
+deepmap-mcp = "volcanosafe.mcp_server:main"
